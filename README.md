@@ -230,13 +230,14 @@ The demo illustrates numerical experiments with the BBM constitutive integration
 
 ## Appendix
 #### Elasto-plastic tangent stiffness matrix
-$$
+
+```math
 d\boldsymbol{\sigma}
 = \mathbf{D}^{ep,\varepsilon}\, d\boldsymbol{\varepsilon}
 + \mathbf{D}^{ep,s}\, ds
-$$
+```
 
-$$
+```math
 \mathbf{D}^{ep,\varepsilon}
 = \mathbf{D}^e
 - \frac{
@@ -253,10 +254,10 @@ $$
 \, \mathbf{m}^{T}
 \left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
 }
-$$
+```
 
 
-$$
+```math
 \mathbf{D}^{ep,s}
 =
 \frac{
@@ -282,17 +283,18 @@ $$
 \dfrac{1}{3}
 \mathbf{D}^e \mathbf{m}
 \dfrac{\kappa_s}{(p_a + s)\nu}
-$$
+```
 
 
 #### Hardening law (evolution of internal state variables)
-$$
+
+```math
 dp_0^{*}
 = \mathbf{H}^{\varepsilon}\, d\boldsymbol{\varepsilon}
 + \mathbf{H}^{s}\, ds
-$$
+```
 
-$$
+```math
 \mathbf{H}^{\varepsilon}
 =
 \frac{
@@ -310,10 +312,10 @@ $$
 \, \mathbf{m}^{T}
 \left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
 }
-$$
+```
 
 
-$$
+```math
 \mathbf{H}^{s}
 =
 \frac{
@@ -336,12 +338,13 @@ $$
 \, \mathbf{m}^{T}
 \left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
 }
-$$
+```
 
 #### Normalized yield function
-$$
+
+```math
 F_{\text{norm}} = q'^2 - M^2\, p'\,(1 - p') = 0
-$$
+```
 
 
 
