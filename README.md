@@ -67,12 +67,12 @@ D_e(\sigma, state) \\
 \\
 \left[\begin{array}{c}
 D_{ep}(\sigma, state) \\
-h(\sigma, state)
+H(\sigma, state)
 \end{array}\right] & \text{plastic}
 \end{cases}
 $$
 
-$D_e(\sigma, state)$ and $D_{ep}(\sigma, state)$ denote the elastic and elasto-plastic tangent operators, respectively. $h(\sigma, state)$ describes the evolution of internal variables.
+$D_e(\sigma, state)$ and $D_{ep}(\sigma, state)$ denote the elastic and elasto-plastic tangent operators, respectively. $H(\sigma, state)$ describes the evolution of internal variables (hardening law).
 
 Integrating the constitutive evolution equations over the strain increment gives the following integral form: 
 
@@ -88,7 +88,7 @@ state_n
 \int_{\varepsilon_n}^{\varepsilon_{n+1}}
 \begin{bmatrix}
 D_{ep}(\sigma,state)\\
-h(\sigma,state)
+H(\sigma,state)
 \end{bmatrix}
 d\varepsilon
 $$
@@ -228,6 +228,124 @@ The demo illustrates numerical experiments with the BBM constitutive integration
 
 ---
 
+## Appendix
+#### Elasto-plastic tangent stiffness matrix
+$$
+d\boldsymbol{\sigma}
+= \mathbf{D}^{ep,\varepsilon}\, d\boldsymbol{\varepsilon}
++ \mathbf{D}^{ep,s}\, ds
+$$
+
+$$
+\mathbf{D}^{ep,\varepsilon}
+= \mathbf{D}^e
+- \frac{
+\mathbf{D}^e
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^e
+}{
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^e
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+- \dfrac{\partial F}{\partial p_0^{*}}
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^p}
+\, \mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+}
+$$
+
+
+$$
+\mathbf{D}^{ep,s}
+=
+\frac{
+\mathbf{D}^e
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+\left[
+\dfrac{\partial F}{\partial s}
+- \dfrac{1}{3}
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^e \mathbf{m}
+\dfrac{\kappa_s}{(p_a + s)\nu}
+\right]
+}{
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^e
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+- \dfrac{\partial F}{\partial p_0^{*}}
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^p}
+\, \mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+}
+-
+\dfrac{1}{3}
+\mathbf{D}^e \mathbf{m}
+\dfrac{\kappa_s}{(p_a + s)\nu}
+$$
+
+
+#### Hardening law (evolution of internal state variables)
+$$
+dp_0^{*}
+= \mathbf{H}^{\varepsilon}\, d\boldsymbol{\varepsilon}
++ \mathbf{H}^{s}\, ds
+$$
+
+$$
+\mathbf{H}^{\varepsilon}
+=
+\frac{
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^{p}}\;
+\mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^{e}
+}{
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^{e}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+- \dfrac{\partial F}{\partial p_0^{*}}
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^{p}}
+\, \mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+}
+$$
+
+
+$$
+\mathbf{H}^{s}
+=
+\frac{
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^{p}}\;
+\mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+\left[
+\dfrac{\partial F}{\partial s}
+- \dfrac{1}{3}
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^{e}\mathbf{m}
+\dfrac{\kappa_s}{(p_a + s)\nu}
+\right]
+}{
+\left( \dfrac{\partial F}{\partial \boldsymbol{\sigma}} \right)^{\!T}
+\mathbf{D}^{e}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+- \dfrac{\partial F}{\partial p_0^{*}}
+\dfrac{\partial p_0^{*}}{\partial \varepsilon_v^{p}}
+\, \mathbf{m}^{T}
+\left( \dfrac{\partial Q}{\partial \boldsymbol{\sigma}} \right)
+}
+$$
+
+#### Normalized yield function
+$$
+F_{\text{norm}} = q'^2 - M^2\, p'\,(1 - p') = 0
+$$
+
+
+
 ## References  
 Potts, D. M., & Zdravković, L. (1999). Finite Element Analysis in Geotechnical Engineering: Theory. Thomas Telford.  
 Alonso, E. E., Gens, A., & Josa, A. (1990). A constitutive model for partially saturated soils. Géotechnique, 40(3), 405–430.
+Sołowski, W. T., & Gallipoli, D. (2010). Explicit stress integration with error control for the Barcelona Basic Model: Part I: Algorithms formulations. Computers and Geotechnics, 37(1–2), 59–67.
