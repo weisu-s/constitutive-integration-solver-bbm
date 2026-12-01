@@ -350,5 +350,7 @@ F_{\text{norm}} = q'^2 - M^2\, p'\,(1 - p') = 0
 
 ## References  
 Potts, D. M., & Zdravković, L. (1999). Finite Element Analysis in Geotechnical Engineering: Theory. Thomas Telford.  
-Alonso, E. E., Gens, A., & Josa, A. (1990). A constitutive model for partially saturated soils. Géotechnique, 40(3), 405–430.
+
+Alonso, E. E., Gens, A., & Josa, A. (1990). A constitutive model for partially saturated soils. Géotechnique, 40(3), 405–430.  
+
 Sołowski, W. T., & Gallipoli, D. (2010). Explicit stress integration with error control for the Barcelona Basic Model: Part I: Algorithms formulations. Computers and Geotechnics, 37(1–2), 59–67.
