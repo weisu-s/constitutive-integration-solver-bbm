@@ -103,7 +103,7 @@ $$
 
 ### 1.2  Sources of Strong Nonlinearity in Elasto-plastic Constitutive Integration
 - State-dependent tangent stiffness
-- Change in tangent stiffness at yielding between elastic and plastic regimes
+- Change in tangent stiffness at yielding between the elastic and plastic regimes
 - Evolution of the yield surface driven by internal variables
 
 
@@ -229,7 +229,7 @@ The demo illustrates numerical experiments with the BBM constitutive integration
 ---
 
 ## Appendix
-#### Elasto-plastic tangent stiffness matrix
+#### Elasto-plastic tangent matrix
 
 ```math
 d\boldsymbol{\sigma}
